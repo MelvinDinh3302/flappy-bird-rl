@@ -6,7 +6,7 @@ import numpy as np
 import torch
 from agents.dqn import DQNAgent
 from environments.flappy_bird import make_env
-from config import TRAIN_EVERY, TARGET_UPDATE, CHECKPOINT_EVERY, WARMUP_STEPS
+from config import TRAIN_EVERY, TARGET_UPDATE, CHECKPOINT_EVERY
 
 
 def main():
@@ -37,7 +37,6 @@ def main():
         raise SystemExit('Run already exists. Use --resume or choose a new --run name.')
     state, _ = env.reset(seed=args.seed + episode)
     reward_sum = 0.0
-    start_step = step
     loss = None
     print(f'Device: {args.device} | Starting at step {step}')
     try:
@@ -47,8 +46,6 @@ def main():
                 writer.writerow(['step', 'episode', 'score', 'return', 'epsilon', 'loss'])
             while step < args.steps:
                 epsilon = agent.epsilon(step)
-                if step - start_step < WARMUP_STEPS:
-                    epsilon = 1.0
                 action = agent.choose_action(state, epsilon)
                 next_state, reward, terminated, truncated, info = env.step(action)
                 agent.replay.add(state, action, reward, next_state, terminated)
