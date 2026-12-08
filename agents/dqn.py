@@ -5,7 +5,7 @@ from torch import nn
 from agents.network import QNetwork
 from agents.replay_buffer import ReplayBuffer
 from config import (GAMMA, LEARNING_RATE, BATCH_SIZE, BUFFER_SIZE,
-                    WARMUP_STEPS, EPSILON_START, EPSILON_END, EPSILON_DECAY_STEPS)
+                    WARMUP_STEPS, EPSILON_START, EPSILON_END, EPSILON_DECAY_STEPS, RANDOM_FLAP_PROB)
 
 
 class DQNAgent:
@@ -25,11 +25,18 @@ class DQNAgent:
 
     def choose_action(self, state, epsilon=0.0):
         if random.random() < epsilon:
-            return random.randrange(2)
+
+            # 10% chance of flapping
+            if random.random() < RANDOM_FLAP_PROB:
+                return 1
+
+            # 90% chance of doing nothing
+            return 0
+
         with torch.no_grad():
             x = torch.as_tensor(state, device=self.device).unsqueeze(0)
             return int(self.online(x).argmax(dim=1).item())
-
+    
     def learn(self):
         if len(self.replay) < max(WARMUP_STEPS, BATCH_SIZE):
             return None
