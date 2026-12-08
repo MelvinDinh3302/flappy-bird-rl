@@ -1,0 +1,6 @@
+flappy-bird-gymnasium==0.4.0
+gymnasium
+numpy
+torch
+opencv-python
+matplotlib
