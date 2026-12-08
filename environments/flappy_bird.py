@@ -37,9 +37,25 @@ class PixelObservation(gym.Wrapper):
         self.frames.append(self.get_frame())
         return np.stack(self.frames), reward, terminated, truncated, info
 
+class FlappyRewardWrapper(gym.RewardWrapper):
+    def reward(self, reward):
+        if reward >= 1.0:
+            return 5.0
+
+        if reward > 0.0:
+            return 0.01
+
+        return reward
 
 def make_env(pipe_gap=100):
     env = gym.make("FlappyBird-v0", render_mode="rgb_array",
                    use_lidar=False, audio_on=False, pipe_gap=pipe_gap)
-    env = gym.wrappers.TimeLimit(env, max_episode_steps=MAX_EPISODE_STEPS)
+
+    env = FlappyRewardWrapper(env)
+
+    env = gym.wrappers.TimeLimit(
+        env,
+        max_episode_steps=MAX_EPISODE_STEPS
+    )
+
     return PixelObservation(env)
