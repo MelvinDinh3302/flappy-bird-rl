@@ -1,9 +1,12 @@
 """Single registry for all DQN-family agents."""
 import torch
 from agents.dqn import DQNAgent
+from agents.double_dqn import DoubleDQNAgent
 
-AGENTS = {'dqn': DQNAgent}
-
+AGENTS = {
+    'dqn': DQNAgent,
+    'double_dqn': DoubleDQNAgent
+}
 
 def create_agent(name, device):
     if name not in AGENTS:
