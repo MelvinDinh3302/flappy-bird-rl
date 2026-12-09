@@ -9,6 +9,7 @@ import numpy as np
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--run', default='dqn_seed42')
+parser.add_argument('--name', default='', help='Agent display name')
 args = parser.parse_args()
 
 folder = Path('results') / args.run
@@ -57,12 +58,10 @@ plt.fill_between(
 
 plt.xlabel('Environment steps')
 plt.ylabel('Pipes passed')
-plt.title('DQN Evaluation Performance')
+plt.title(f'{args.name} Evaluation Performance'.strip())
 plt.legend()
 plt.grid(alpha=0.2)
 plt.tight_layout()
 
 output_path = folder / 'evaluation_curve.png'
 plt.savefig(output_path, dpi=200)
-
-print(f'Evaluation graph saved to: {output_path}')
