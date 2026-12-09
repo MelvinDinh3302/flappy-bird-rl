@@ -1,8 +1,12 @@
 import argparse
-import numpy as np
+from pathlib import Path
 import torch
-from agents.dqn import DQNAgent
+
+from agents.factory import AGENTS, load_agent
 from environments.flappy_bird import make_env
+from config import PIPE_GAP
+from utils.evaluation import evaluate_policy, print_summary, DETAIL_FIELDS, SUMMARY_FIELDS
+from utils.experiment import write_rows
 
 
 def main():
@@ -10,33 +14,34 @@ def main():
     parser.add_argument('--checkpoint', default='checkpoints/dqn_seed42/dqn_latest.pth')
     parser.add_argument('--episodes', type=int, default=100)
     parser.add_argument('--seed', type=int, default=10000)
-    parser.add_argument('--pipe-gap', type=int, default=100)
+    parser.add_argument('--pipe-gap', type=int, default=PIPE_GAP)
     parser.add_argument('--random', action='store_true')
+    parser.add_argument('--agent', choices=sorted(AGENTS), help='Automatically detected by default')
+    parser.add_argument('--output', type=Path, help='Optional CSV for individual evaluation episodes')
     args = parser.parse_args()
+    if args.episodes <= 0 or args.seed < 0 or args.pipe_gap <= 0:
+        parser.error('Invalid evaluation settings.')
+    if args.output is not None:
+        if args.output.suffix.lower() != '.csv':
+            parser.error('--output must be a CSV filename.')
+        summary_path = args.output.with_name(args.output.stem + '_summary.csv')
+        if args.output.exists() or summary_path.exists():
+            raise SystemExit('Output already exists. Choose a different filename.')
     torch.set_num_threads(2)
-    env = make_env(pipe_gap=args.pipe_gap)
-    agent = DQNAgent(torch.device('cpu'))
+    agent, step, episode = None, 0, 0
     if not args.random:
-        agent.load(args.checkpoint)
-        agent.online.eval()
-    scores, returns = [], []
+        agent, step, episode = load_agent(args.checkpoint, 'cpu', args.agent)
+    env = make_env(pipe_gap=args.pipe_gap)
     try:
-        for i in range(args.episodes):
-            state, info = env.reset(seed=args.seed + i)
-            env.action_space.seed(args.seed + i)
-            total = 0.0
-            while True:
-                action = env.action_space.sample() if args.random else agent.choose_action(state)
-                state, reward, terminated, truncated, info = env.step(action)
-                total += reward
-                if terminated or truncated:
-                    break
-            scores.append(info.get('score', 0))
-            returns.append(total)
+        summary, details = evaluate_policy(agent, env, args.episodes, args.seed,
+                                           args.pipe_gap, step, episode)
     finally:
         env.close()
-    print(f'Pipes: mean={np.mean(scores):.2f}, median={np.median(scores):.2f}, std={np.std(scores):.2f}')
-    print(f'Return: mean={np.mean(returns):.2f}; episodes={len(scores)}')
+    print_summary(summary)
+    if args.output is not None:
+        write_rows(args.output, DETAIL_FIELDS, details)
+        write_rows(summary_path, SUMMARY_FIELDS, [summary])
+        print(f'Episodes: {args.output}\nSummary: {summary_path}')
 
 
 if __name__ == '__main__':

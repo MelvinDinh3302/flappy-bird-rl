@@ -16,3 +16,8 @@ RANDOM_FLAP_PROB = 0.10
 EVAL_EVERY = 50000
 EVAL_EPISODES = 50
 EVAL_SEED = 10000
+
+# Existing game and reward settings, now explicit for reproducibility.
+PIPE_GAP = 100
+PIPE_REWARD = 5.0
+SURVIVAL_REWARD = 0.01
