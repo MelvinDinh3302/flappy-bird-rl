@@ -3,16 +3,13 @@ import torch
 
 from agents.dqn import DQNAgent
 from agents.double_dqn import DoubleDQNAgent
-from agents.dueling_dqn import (
-    DuelingDQNAgent,
-    DoubleDuelingDQNAgent
-)
+from agents.dueling_dqn import DuelingDQNAgent, D3QNAgent
 
 AGENTS = {
     'dqn': DQNAgent,
     'double_dqn': DoubleDQNAgent,
     'dueling_dqn': DuelingDQNAgent,
-    'double_dueling_dqn': DoubleDuelingDQNAgent
+    'd3qn': D3QNAgent
 }
 
 def create_agent(name, device):
