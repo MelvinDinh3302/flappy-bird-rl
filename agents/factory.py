@@ -1,11 +1,18 @@
 """Single registry for all DQN-family agents."""
 import torch
+
 from agents.dqn import DQNAgent
 from agents.double_dqn import DoubleDQNAgent
+from agents.dueling_dqn import (
+    DuelingDQNAgent,
+    DoubleDuelingDQNAgent
+)
 
 AGENTS = {
     'dqn': DQNAgent,
-    'double_dqn': DoubleDQNAgent
+    'double_dqn': DoubleDQNAgent,
+    'dueling_dqn': DuelingDQNAgent,
+    'double_dueling_dqn': DoubleDuelingDQNAgent
 }
 
 def create_agent(name, device):
