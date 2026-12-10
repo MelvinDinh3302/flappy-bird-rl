@@ -1,0 +1,95 @@
+{
+  "legacy_history_unverified": false,
+  "protocol": {
+    "algorithm": "d3qn",
+    "environment": "FlappyBird-v0",
+    "eval_episodes": 20,
+    "eval_pipe_gap": 100,
+    "eval_seed": 10000,
+    "hyperparameters": {
+      "BATCH_SIZE": 32,
+      "BUFFER_SIZE": 100000,
+      "CHECKPOINT_EVERY": 10000,
+      "EPSILON_DECAY_STEPS": 500000,
+      "EPSILON_END": 0.05,
+      "EPSILON_START": 1.0,
+      "FRAME_SIZE": 84,
+      "FRAME_STACK": 4,
+      "GAMMA": 0.99,
+      "LEARNING_RATE": 0.0001,
+      "MAX_EPISODE_STEPS": 10000,
+      "PIPE_REWARD": 5.0,
+      "RANDOM_FLAP_PROB": 0.1,
+      "SURVIVAL_REWARD": 0.01,
+      "TARGET_UPDATE": 2000,
+      "TRAIN_EVERY": 4,
+      "WARMUP_STEPS": 5000
+    },
+    "preprocessing": "grayscale, resize, frame stack",
+    "render_mode": "rgb_array",
+    "reward_negative_events": "unchanged from environment",
+    "train_pipe_gap": 100,
+    "training_seed": 42,
+    "use_lidar": false
+  },
+  "run": "d3qn_v1",
+  "schema_version": 1,
+  "sessions": [
+    {
+      "arguments": {
+        "agent": "d3qn",
+        "device": "cpu",
+        "eval_episodes": 20,
+        "eval_every": 25000,
+        "eval_seed": 10000,
+        "pipe_gap": 100,
+        "resume": false,
+        "run": "d3qn_v1",
+        "seed": 42,
+        "steps": 1000000
+      },
+      "device": "cpu",
+      "eval_every": 25000,
+      "git": {
+        "commit": "642a8386bd187a717d38d74d862cf95842c01075",
+        "dirty": false
+      },
+      "platform": "Windows-10-10.0.26300-SP0",
+      "resume": false,
+      "software": {
+        "flappy-bird-gymnasium": "0.4.0",
+        "gymnasium": "1.4.0",
+        "matplotlib": "3.11.2",
+        "numpy": "2.4.6",
+        "opencv-python": "5.1.0.95",
+        "pygame": "2.6.1",
+        "python": "3.11.9",
+        "torch": "2.15.0"
+      },
+      "source_sha256": {
+        "agents\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agents\\double_dqn.py": "481f58f9a9592d1ce0595d281ad16377aad0074dcbc3ae12bb3428dc73817c14",
+        "agents\\dqn.py": "b2e2509ca27c00b45907507671be8e3991cdb849973084d35805ead6144b1adb",
+        "agents\\dueling_dqn.py": "ce0d99af6189b3d3845bd579ac1ddb697f2947dddc46d2c89361e031e6e6bb69",
+        "agents\\factory.py": "8919f59736c418362cd26a15c417257b0d9caed33ea8b09f73abca48ced272e1",
+        "agents\\network.py": "7282fc212975156eadbe715455641acf9fde5a959a8cebfe66f47231505ffe8a",
+        "agents\\replay_buffer.py": "0669672b6f61a0d8f064ff62b46e275b96db757fd60336cde256d93e4608f61f",
+        "config.py": "b0ba587ade3092cb95f8d4e9363ed066551bf049809e0c47e242542b4901f9c9",
+        "environments\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "environments\\flappy_bird.py": "de805ddbf5fe6cdc8784e625f2539105c6d340bc82418fa3e9c2ad3789e0e2ba",
+        "evaluate.py": "ca92b5b0e758661095c8e64e05e447cdf0c78cca779bfeff17f2d21f4526f431",
+        "play.py": "7d6833a11356b468c0eef207bb1814bd19b25934a2f110c46b25753a37cc582a",
+        "plot.py": "ab0839e49078abe0a122513909317f6f8f00cf3e55b154871bde9367aaec5309",
+        "plot_evaluation.py": "5f93e0f94f4ae93861442e0c6bb9789e0540ea4cad0e1169c898c65d3a907d80",
+        "requirements.txt": "55ed31978b777d50df0d47677b75aa361dca2f36ae2f62002a523173bd07cb9c",
+        "train.py": "e5d51646f368b2038e4a9d0c91b940e3664da2e36c971f51282ec251ae0e76ee",
+        "utils\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utils\\evaluation.py": "776753c63a555a6e32912716671e6d9fd127ab151e6f51eae6922a2ebafd1acd",
+        "utils\\experiment.py": "e7d0ca3097fe5c79425612f46efe316effbdcd71fd59380faa521af376ab9d8a"
+      },
+      "start_step": 0,
+      "started_at_utc": "2026-12-10T04:46:25.181481+00:00",
+      "target_steps": 1000000
+    }
+  ]
+}
