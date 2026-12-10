@@ -1,7 +1,7 @@
 {
   "legacy_history_unverified": false,
   "protocol": {
-    "algorithm": "d3qn",
+    "algorithm": "dueling_dqn",
     "environment": "FlappyBird-v0",
     "eval_episodes": 20,
     "eval_pipe_gap": 100,
@@ -32,27 +32,27 @@
     "training_seed": 42,
     "use_lidar": false
   },
-  "run": "d3qn_v1",
+  "run": "dueling_final",
   "schema_version": 1,
   "sessions": [
     {
       "arguments": {
-        "agent": "d3qn",
+        "agent": "dueling_dqn",
         "device": "cpu",
         "eval_episodes": 20,
         "eval_every": 25000,
         "eval_seed": 10000,
         "pipe_gap": 100,
         "resume": false,
-        "run": "d3qn_v1",
+        "run": "dueling_v1",
         "seed": 42,
         "steps": 1000000
       },
       "device": "cpu",
       "eval_every": 25000,
       "git": {
-        "commit": "642a8386bd187a717d38d74d862cf95842c01075",
-        "dirty": false
+        "commit": "2018f563ba0e5509cb4ad90fc2ab3290fab848c0",
+        "dirty": true
       },
       "platform": "Windows-10-10.0.26300-SP0",
       "resume": false,
@@ -70,8 +70,8 @@
         "agents\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "agents\\double_dqn.py": "481f58f9a9592d1ce0595d281ad16377aad0074dcbc3ae12bb3428dc73817c14",
         "agents\\dqn.py": "b2e2509ca27c00b45907507671be8e3991cdb849973084d35805ead6144b1adb",
-        "agents\\dueling_dqn.py": "ce0d99af6189b3d3845bd579ac1ddb697f2947dddc46d2c89361e031e6e6bb69",
-        "agents\\factory.py": "8919f59736c418362cd26a15c417257b0d9caed33ea8b09f73abca48ced272e1",
+        "agents\\dueling_dqn.py": "28b695946bb5abaa3a0d105ea2b4341c387a67984986b5a0d2ddfb5d26a13fd7",
+        "agents\\factory.py": "4c5b41b8011235ac711942fb52779de4114558a70251540c27bfaa4a893ac4ed",
         "agents\\network.py": "7282fc212975156eadbe715455641acf9fde5a959a8cebfe66f47231505ffe8a",
         "agents\\replay_buffer.py": "0669672b6f61a0d8f064ff62b46e275b96db757fd60336cde256d93e4608f61f",
         "config.py": "b0ba587ade3092cb95f8d4e9363ed066551bf049809e0c47e242542b4901f9c9",
@@ -88,7 +88,7 @@
         "utils\\experiment.py": "e7d0ca3097fe5c79425612f46efe316effbdcd71fd59380faa521af376ab9d8a"
       },
       "start_step": 0,
-      "started_at_utc": "2026-12-10T04:46:25.181481+00:00",
+      "started_at_utc": "2026-12-10T01:09:31.352173+00:00",
       "target_steps": 1000000
     }
   ]

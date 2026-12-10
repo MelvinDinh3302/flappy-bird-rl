@@ -1,7 +1,7 @@
 {
   "legacy_history_unverified": false,
   "protocol": {
-    "algorithm": "dqn",
+    "algorithm": "d3qn",
     "environment": "FlappyBird-v0",
     "eval_episodes": 20,
     "eval_pipe_gap": 100,
@@ -32,19 +32,19 @@
     "training_seed": 42,
     "use_lidar": false
   },
-  "run": "dqn_v6",
+  "run": "d3qn_final",
   "schema_version": 1,
   "sessions": [
     {
       "arguments": {
-        "agent": "dqn",
+        "agent": "d3qn",
         "device": "cpu",
         "eval_episodes": 20,
         "eval_every": 25000,
         "eval_seed": 10000,
         "pipe_gap": 100,
         "resume": false,
-        "run": "dqn_v6",
+        "run": "d3qn_v1",
         "seed": 42,
         "steps": 1000000
       },
@@ -68,9 +68,9 @@
       },
       "source_sha256": {
         "agents\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "agents\\double_dqn.py": "5385b11e6d9af9cc42a52d1767d8ad59d3db5f86160ef0eee298afe76ddfe510",
+        "agents\\double_dqn.py": "481f58f9a9592d1ce0595d281ad16377aad0074dcbc3ae12bb3428dc73817c14",
         "agents\\dqn.py": "b2e2509ca27c00b45907507671be8e3991cdb849973084d35805ead6144b1adb",
-        "agents\\dueling_dqn.py": "82c2202b3b60529fe5b6ab3ee6dc36d195e08a6f087d4787c0790e0f6bf3c718",
+        "agents\\dueling_dqn.py": "ce0d99af6189b3d3845bd579ac1ddb697f2947dddc46d2c89361e031e6e6bb69",
         "agents\\factory.py": "8919f59736c418362cd26a15c417257b0d9caed33ea8b09f73abca48ced272e1",
         "agents\\network.py": "7282fc212975156eadbe715455641acf9fde5a959a8cebfe66f47231505ffe8a",
         "agents\\replay_buffer.py": "0669672b6f61a0d8f064ff62b46e275b96db757fd60336cde256d93e4608f61f",
@@ -80,7 +80,7 @@
         "evaluate.py": "ca92b5b0e758661095c8e64e05e447cdf0c78cca779bfeff17f2d21f4526f431",
         "play.py": "7d6833a11356b468c0eef207bb1814bd19b25934a2f110c46b25753a37cc582a",
         "plot.py": "ab0839e49078abe0a122513909317f6f8f00cf3e55b154871bde9367aaec5309",
-        "plot_evaluation.py": "d5a5901a8fb7ede516e75534950b6cc55180b5a31c12b5b604ee54829e0e61ae",
+        "plot_evaluation.py": "5f93e0f94f4ae93861442e0c6bb9789e0540ea4cad0e1169c898c65d3a907d80",
         "requirements.txt": "55ed31978b777d50df0d47677b75aa361dca2f36ae2f62002a523173bd07cb9c",
         "train.py": "e5d51646f368b2038e4a9d0c91b940e3664da2e36c971f51282ec251ae0e76ee",
         "utils\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -88,7 +88,7 @@
         "utils\\experiment.py": "e7d0ca3097fe5c79425612f46efe316effbdcd71fd59380faa521af376ab9d8a"
       },
       "start_step": 0,
-      "started_at_utc": "2026-12-10T04:43:12.412142+00:00",
+      "started_at_utc": "2026-12-10T04:46:25.181481+00:00",
       "target_steps": 1000000
     }
   ]
