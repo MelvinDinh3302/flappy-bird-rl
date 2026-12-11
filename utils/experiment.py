@@ -59,6 +59,12 @@ def save_run_config(path, args, algorithm, start_step):
     path = Path(path)
     # Effective evaluation settings are recorded separately from defaults.
     excluded = {'EVAL_EVERY', 'EVAL_EPISODES', 'EVAL_SEED', 'PIPE_GAP'}
+    # Do not add unused extension settings to legacy algorithms' protocols.
+    components = algorithm.split('_')
+    if 'nstep' not in components:
+        excluded.add('N_STEP')
+    if 'per' not in components:
+        excluded.update(k for k in vars(config) if k.startswith('PER_'))
     hyperparameters = {k: v for k, v in vars(config).items()
                        if k.isupper() and k not in excluded}
     protocol = {'algorithm': algorithm, 'training_seed': args.seed,

@@ -4,12 +4,22 @@ import torch
 from agents.dqn import DQNAgent
 from agents.double_dqn import DoubleDQNAgent
 from agents.dueling_dqn import DuelingDQNAgent, D3QNAgent
+from agents.advanced_dqn import (
+    NStepDQNAgent, PERDQNAgent, PERNStepDQNAgent,
+    NStepD3QNAgent, PERD3QNAgent, PERNStepD3QNAgent,
+)
 
 AGENTS = {
     'dqn': DQNAgent,
     'double_dqn': DoubleDQNAgent,
     'dueling_dqn': DuelingDQNAgent,
-    'd3qn': D3QNAgent
+    'd3qn': D3QNAgent,
+    'dqn_nstep': NStepDQNAgent,
+    'dqn_per': PERDQNAgent,
+    'dqn_per_nstep': PERNStepDQNAgent,
+    'd3qn_nstep': NStepD3QNAgent,
+    'd3qn_per': PERD3QNAgent,
+    'd3qn_per_nstep': PERNStepD3QNAgent,
 }
 
 def create_agent(name, device):

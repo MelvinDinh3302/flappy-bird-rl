@@ -49,7 +49,7 @@ class DQNAgent:
         finally:
             self.online.train(was_training)
 
-    def observe(self, state, action, reward, next_state, terminated):
+    def observe(self, state, action, reward, next_state, terminated, truncated=False):
         self.replay.add(state, action, reward, next_state, terminated)
 
     def next_q_values(self, next_states):

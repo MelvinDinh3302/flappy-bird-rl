@@ -17,7 +17,17 @@ EVAL_EVERY = 25000
 EVAL_EPISODES = 20
 EVAL_SEED = 10000
 
-# Existing game and reward settings, now explicit for reproducibility.
+# Game settings
 PIPE_GAP = 100
 PIPE_REWARD = 5.0
 SURVIVAL_REWARD = 0.01
+
+# Multi-step learning
+N_STEP = 3
+
+# Prioritised experience replay
+PER_ALPHA = 0.6
+PER_BETA_START = 0.4
+PER_BETA_END = 1.0
+PER_BETA_STEPS = 1000000
+PER_PRIORITY_EPS = 1e-6

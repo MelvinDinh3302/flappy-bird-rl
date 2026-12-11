@@ -115,7 +115,8 @@ def main():
                 epsilon = agent.epsilon(step)
                 action = agent.choose_action(state, epsilon)
                 next_state, reward, terminated, truncated, info = env.step(action)
-                agent.observe(state, action, reward, next_state, terminated)
+                agent.observe(state, action, reward, next_state,
+                              terminated, truncated)
                 step += 1
                 reward_sum += reward
                 state = next_state
