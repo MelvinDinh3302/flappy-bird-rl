@@ -32,7 +32,7 @@
     "training_seed": 42,
     "use_lidar": false
   },
-  "run": "dueling_final",
+  "run": "dueldqn_seed0000042",
   "schema_version": 1,
   "sessions": [
     {
