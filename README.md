@@ -1,21 +1,10 @@
 # Pixel-based Flappy Bird DQN
 
-A PyTorch implementation of Deep Q-Network (DQN) for Flappy Bird, with a shared framework for training, evaluating and comparing DQN-family agents. The agent learns from rendered game frames rather than numerical game-state features.
-
-## Features
-
-- Pixel observations: four consecutive 84 × 84 grayscale frames.
-- Custom DQN with a CNN, experience replay, target network, Huber loss and gradient clipping.
-- Epsilon-greedy exploration with a configurable biased action distribution.
-- Reward shaping using custom Gymnasium wrappers.
-- Periodic greedy evaluation, including raw episode results and summary statistics.
-- Initial, intermediate, best, latest and final model checkpoints.
-- Automatic experiment metadata and configuration checks when resuming.
-- Training and evaluation plots, visual gameplay and a shared agent registry for future DQN variants.
+A PyTorch reinforcement learning project comparing DQN variants in Flappy Bird. Agents learn directly from four consecutive 84 × 84 grayscale frames, rather than numerical game-state features.
 
 ## Setup
 
-Requires Python 3.11 and pip. Run all commands from the project root.
+Use Python 3.11. Run commands from the project root.
 
 **Windows (PowerShell):**
 
@@ -34,217 +23,170 @@ source .venv/bin/activate
 Install dependencies:
 
 ```bash
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Training automatically uses CUDA if available; otherwise, it uses the CPU. For NVIDIA GPU support, install the appropriate build using the [PyTorch installation selector](https://pytorch.org/get-started/locally/).
+Training uses CUDA if available, otherwise CPU. For GPU support, install the appropriate [PyTorch build](https://pytorch.org/get-started/locally/). Evaluation and playback use CPU.
 
-Use `deactivate` to exit the virtual environment.
+## Supported agents
+
+| `--agent` | Algorithm |
+|---|---|
+| `dqn` | Vanilla DQN |
+| `double_dqn` | Double DQN |
+| `dueling_dqn` | Dueling DQN |
+| `d3qn` | Double + Dueling DQN |
+| `dqn_per` | DQN + prioritised experience replay |
+| `dqn_nstep` | DQN + multi-step returns |
+| `dqn_per_nstep` | DQN + PER + multi-step returns |
+| `d3qn_per` | D3QN + PER |
+| `d3qn_nstep` | D3QN + multi-step returns |
+| `d3qn_per_nstep` | D3QN + PER + multi-step returns |
+
+All agents share the training and evaluation framework. PER uses proportional priorities, importance-sampling weights and a segment tree. Multi-step learning uses three-step returns by default.
 
 ## Usage
 
-### Training
+### Train
 
 ```bash
-python train.py --agent dqn --run dqn_seed42 --seed 42 --steps 1000000
+python train.py --agent dqn --run dqn_seed42 --seed 42 --steps 1000000 --eval-seed 10000000
+python train.py --agent d3qn_per_nstep --run d3qn_per_nstep_seed42 --seed 42 --steps 1000000 --eval-seed 10000000
 ```
 
-Use a unique run name for each independent experiment. A step corresponds to one environment frame and one action decision; frame stacking does not skip frames.
+Use a unique run name for each independent experiment. Each training step is one environment action. Periodic greedy evaluation uses a separate environment and does not count towards the training budget.
 
-Resume the same experiment:
+Resume an existing run with the same experimental settings:
 
 ```bash
-python train.py --resume --run dqn_seed42 --seed 42 --steps 1500000
+python train.py --resume --run dqn_seed42 --seed 42 --steps 1500000 --eval-seed 10000000
 ```
 
-`--steps` is the total target, not additional steps. Epsilon continues from the restored step. Keep the original experimental settings when resuming.
+`--steps` is the total target, not additional steps. The algorithm is inferred from the checkpoint on resume. Model weights, optimiser state and training counters are restored, but the replay buffer, RNG states and unfinished episode are not; resumed training is therefore not identical to uninterrupted training.
 
-| Argument | Default | Description |
-|---|---|---|
-| `--agent` | `dqn` / auto on resume | Registered algorithm |
-| `--run` | `dqn_seed42` | Experiment name |
-| `--steps` | `500000` | Total training-step target |
-| `--seed` | `42` | Training seed |
-| `--resume` | Off | Resume the latest checkpoint |
-| `--device` | CUDA if available, otherwise CPU | Compute device (`cpu`, `cuda`) |
-| `--pipe-gap` | `100` | Training and validation pipe gap in pixels |
-| `--eval-every` | `50000` | Evaluation interval in training steps; `0` disables evaluation |
-| `--eval-episodes` | `50` | Episodes per periodic evaluation |
-| `--eval-seed` | `10000` | Base validation seed |
+| Training option | Default |
+|---|---|
+| `--agent` | `dqn` (new run) |
+| `--run` | `dqn_seed42` |
+| `--steps` | `500000` |
+| `--seed` | `42` |
+| `--device` | CUDA if available, otherwise CPU |
+| `--pipe-gap` | `100` |
+| `--eval-every` | `25000` (`0` disables evaluation) |
+| `--eval-episodes` | `20` |
+| `--eval-seed` | `10000` |
 
-Periodic evaluation uses a separate environment and a greedy policy (epsilon zero). It runs at step zero, each scheduled interval and normal completion. Evaluation steps do not count towards the training budget.
-
-### Evaluation
+### Evaluate
 
 ```bash
-python evaluate.py --checkpoint checkpoints/dqn_seed42/dqn_final.pth --episodes 200 --seed 20000 --output results/dqn_seed42/final_test.csv
-```
-
-Evaluate the uniform random baseline:
-
-```bash
-python evaluate.py --random --episodes 200 --seed 20000 --output results/random_test.csv
-```
-
-Test robustness at a different pipe gap:
-
-```bash
-python evaluate.py --checkpoint checkpoints/dqn_seed42/dqn_final.pth --pipe-gap 80 --episodes 200 --seed 20000 --output results/dqn_seed42/gap80.csv
-```
-
-| Argument | Default | Description |
-|---|---|---|
-| `--checkpoint` | `checkpoints/dqn_seed42/dqn_latest.pth` | Model checkpoint |
-| `--agent` | Auto | Infer algorithm from checkpoint unless explicitly specified |
-| `--episodes` | `100` | Number of evaluation episodes |
-| `--seed` | `10000` | Base evaluation seed |
-| `--pipe-gap` | `100` | Evaluation pipe gap in pixels |
-| `--random` | Off | Use uniform random actions instead of a model |
-| `--output` | None | Save individual results to a CSV and summary to a sibling `_summary.csv` |
-
-Evaluation reports mean, median and standard deviation of pipes passed, and mean cumulative episode return. Output CSVs are optional and existing files are not overwritten. Evaluation runs on CPU.
-
-### Playback
-
-```bash
-# Before training
-python play.py --checkpoint checkpoints/dqn_seed42/milestones/step_000000000.pth
-
-# Intermediate policy
-python play.py --checkpoint checkpoints/dqn_seed42/milestones/step_000100000.pth
-
-# After training
-python play.py --checkpoint checkpoints/dqn_seed42/dqn_final.pth
+# Held-out evaluation of a trained agent
+python evaluate.py --checkpoint checkpoints/dqn_seed42/dqn_final.pth --episodes 200 --seed 20000000 --output results/dqn_seed42/final_test.csv
 
 # Uniform random baseline
-python play.py --random
+python evaluate.py --random --episodes 200 --seed 20000000 --output results/random_test.csv
+
+# Zero-shot robustness at a different pipe gap
+python evaluate.py --checkpoint checkpoints/dqn_seed42/dqn_final.pth --pipe-gap 80 --episodes 200 --seed 20000000 --output results/dqn_seed42/gap80.csv
 ```
 
-| Argument | Default | Description |
-|---|---|---|
-| `--checkpoint` | `checkpoints/dqn_seed42/dqn_latest.pth` | Model checkpoint |
-| `--agent` | Auto | Agent algorithm |
-| `--episodes` | `5` | Episodes to display |
-| `--seed` | `10000` | Base environment seed |
-| `--pipe-gap` | `100` | Pipe gap in pixels |
-| `--random` | Off | Display uniform random play |
+Evaluation automatically detects the algorithm from the checkpoint and selects greedy actions. It reports score and return statistics. `--output` optionally saves individual episode results and a sibling `_summary.csv`; existing CSV files are not overwritten. Pass `--pipe-gap` explicitly for non-default environments.
 
-Playback uses OpenCV on CPU and displays the score, algorithm and checkpoint step. Press `Q` to quit. Automatic video recording is not currently implemented.
-
-### Plotting
+### Play
 
 ```bash
-python plot.py --run dqn_seed42
-python plot_evaluation.py --run dqn_seed42
+# Before and after training
+python play.py --checkpoint checkpoints/dqn_seed42/milestones/step_000000000.pth
+python play.py --checkpoint checkpoints/dqn_seed42/dqn_final.pth
 ```
 
-Both scripts accept `--run` (default: `dqn_seed42`). Outputs are saved in the run's results directory:
+Use `--episodes`, `--seed`, `--pipe-gap` or `--random` to customise playback. Press `Q` to quit the OpenCV window.
 
-- `learning_curve.png`: training scores and a moving average over up to 100 episodes, including exploration.
-- `evaluation_curve.png`: greedy evaluation mean and median scores, with episode-level standard deviation shading (not a confidence interval).
+### Plot and manage runs
 
-All four scripts support `--help` for their complete command-line options.
+```bash
+python plot_training.py --run dqn_seed42 --name DQN
+python plot_evaluation.py --run dqn_seed42 --name DQN
+python plot_final_agents.py
+python rename_run.py old_run new_run --dry-run
+```
+
+- `plot_training.py`: training scores and a moving average over up to 100 episodes.
+- `plot_evaluation.py`: greedy mean/median scores and episode-level standard deviation.
+- `plot_final_agents.py`: compares individual runs ending in `_final`, saving PNG and PDF. It does not aggregate training seeds or include differently named runs (such as `dqn_10_seed0000042`).
+- `rename_run.py`: renames both checkpoint and result directories and updates run metadata. Remove `--dry-run` to apply the rename; stop training first.
+
+All command-line scripts support `--help`.
 
 ## Configuration
 
-Defaults are defined in `config.py`. Command-line arguments override the corresponding training or evaluation defaults.
+Edit `config.py` before starting a new run. CLI options override the corresponding defaults.
 
-| Setting | Default | Purpose |
-|---|---:|---|
-| `FRAME_SIZE` | 84 | Grayscale image dimensions |
-| `FRAME_STACK` | 4 | Frames per observation |
-| `GAMMA` | 0.99 | Discount factor |
-| `LEARNING_RATE` | 0.0001 | Adam learning rate |
-| `BATCH_SIZE` | 32 | Replay minibatch size |
-| `BUFFER_SIZE` | 20000 | Replay capacity |
-| `WARMUP_STEPS` | 5000 | Minimum replay size before learning |
-| `TRAIN_EVERY` | 4 | Optimisation interval in steps |
-| `TARGET_UPDATE` | 2000 | Target network synchronisation interval |
-| `EPSILON_START` | 1.0 | Initial exploration probability |
-| `EPSILON_END` | 0.10 | Minimum exploration probability |
-| `EPSILON_DECAY_STEPS` | 500000 | Linear epsilon decay duration |
-| `RANDOM_FLAP_PROB` | 0.10 | Flap probability during exploration |
-| `MAX_EPISODE_STEPS` | 10000 | Episode time limit in steps |
-| `CHECKPOINT_EVERY` | 10000 | Latest checkpoint save interval |
-| `EVAL_EVERY` | 50000 | Periodic evaluation interval |
-| `EVAL_EPISODES` | 50 | Episodes per validation batch |
-| `EVAL_SEED` | 10000 | Base validation seed |
-| `PIPE_GAP` | 100 | Default pipe gap in pixels |
-| `PIPE_REWARD` | 5.0 | Shaped pipe-passing reward |
-| `SURVIVAL_REWARD` | 0.01 | Shaped ordinary survival reward |
+| Setting | Default |
+|---|---:|
+| `FRAME_SIZE` / `FRAME_STACK` | 84 / 4 |
+| `GAMMA` | 0.99 |
+| `LEARNING_RATE` | 0.0001 |
+| `BATCH_SIZE` | 32 |
+| `BUFFER_SIZE` | 100000 |
+| `WARMUP_STEPS` | 5000 |
+| `TRAIN_EVERY` / `TARGET_UPDATE` | 4 / 2000 |
+| `EPSILON_START` / `EPSILON_END` | 1.0 / 0.05 |
+| `EPSILON_DECAY_STEPS` | 500000 |
+| `RANDOM_FLAP_PROB` | 0.10 |
+| `PIPE_GAP` | 100 |
+| `PIPE_REWARD` / `SURVIVAL_REWARD` | 5.0 / 0.01 |
+| `MAX_EPISODE_STEPS` | 10000 |
+| `CHECKPOINT_EVERY` | 10000 |
+| `N_STEP` | 3 |
+| `PER_ALPHA` | 0.6 |
+| `PER_BETA_START` / `PER_BETA_END` | 0.4 / 1.0 |
+| `PER_BETA_STEPS` | 1000000 |
+| `PER_PRIORITY_EPS` | 1e-6 |
 
-### Biased random exploration
+**Biased exploration:** `RANDOM_FLAP_PROB = 0.10` selects flap with 10% probability only during epsilon-greedy exploration. Set it to `0.50` for uniform exploration. Greedy actions are unaffected. The `--random` baseline always uses uniform random actions.
 
-With probability epsilon, the agent explores; otherwise, it selects the action with the highest Q-value. During exploration, action 1 (flap) is sampled with probability `RANDOM_FLAP_PROB`, and action 0 (idle) otherwise.
-
-The default 10% flap / 90% idle distribution reduces excessive random flapping compared with uniform 50/50 exploration. Preliminary project observations suggest improved learning efficiency; controlled multi-seed experiments are needed to establish the effect. The bias does not constrain greedy actions. Set `RANDOM_FLAP_PROB = 0.50` for conventional uniform exploration. The `--random` evaluation and playback baseline remains uniform regardless of this setting.
-
-### Rewards
-
-The wrapper maps ordinary positive survival rewards to `+0.01` and pipe rewards to `+5.0`; negative rewards from the underlying environment remain unchanged (including collision and above-screen penalties). Compare pipe scores rather than shaped returns when experiments use different reward functions.
+**Reward shaping:** ordinary positive survival rewards become +0.01 and pipe-passing rewards become +5.0. Non-positive rewards remain unchanged. Compare pipes passed when reward settings differ.
 
 ## Experiment outputs
 
 ```text
 checkpoints/<run>/
-├── dqn_latest.pth
-├── dqn_best.pth
-├── dqn_final.pth
-└── milestones/
-    ├── step_000000000.pth
-    ├── step_000050000.pth
-    └── ...
+├── dqn_latest.pth          # Latest resumable checkpoint
+├── dqn_best.pth            # Best mean validation score (if evaluated)
+├── dqn_final.pth           # Checkpoint at normal completion
+└── milestones/             # Initial and historical checkpoints
 results/<run>/
-├── run_config.json
-├── training_log.csv
-├── evaluation_log.csv
-├── evaluation_episodes.csv
-├── learning_curve.png
-└── evaluation_curve.png
+├── run_config.json         # Protocol, hyperparameters, sessions and source metadata
+├── training_log.csv        # Completed training episodes and loss
+├── evaluation_log.csv      # Periodic evaluation summaries
+├── evaluation_episodes.csv # Raw evaluation episodes and seeds
+├── learning_curve.png      # Generated by plot_training.py
+└── evaluation_curve.png    # Generated by plot_evaluation.py
 ```
 
-| File | Contents |
-|---|---|
-| `training_log.csv` | Completed training episodes: step, episode, score, return, epsilon and latest minibatch loss |
-| `evaluation_log.csv` | Evaluation milestone summary: score/return statistics, episode count and training epsilon |
-| `evaluation_episodes.csv` | Individual scores, returns, lengths, seeds, termination flags, gap and algorithm |
-| `run_config.json` | Hyperparameters, experimental protocol, session arguments, software/device information, Git revision and source hashes |
-| `dqn_latest.pth` | Latest resumable checkpoint |
-| `dqn_best.pth` | Highest mean validation score among eligible milestones |
-| `dqn_final.pth` | Checkpoint at normal completion of the requested budget |
-| `milestones/` | Historical checkpoints at start/resume, evaluation intervals and normal completion |
-
-Checkpoints store model weights, target weights, optimizer state, algorithm and training counters. The replay buffer, RNG states and unfinished episode are not restored. Resumed training therefore is not bit-identical to uninterrupted training; the buffer must refill before updates resume. The framework checks protocol consistency and archives records ahead of a restored checkpoint under `recovery/` when necessary. Legacy DQN checkpoints are supported, but their earlier configurations and missing historical evaluations cannot be reconstructed.
-
-## Project structure
-
-```text
-agents/
-    dqn.py              # Vanilla DQN and extension hooks
-    factory.py          # Agent registry and checkpoint loading
-    network.py          # CNN architecture
-    replay_buffer.py    # Experience replay
-environments/
-    flappy_bird.py      # Observation and reward wrappers
-utils/
-    evaluation.py       # Shared greedy/random evaluation
-    experiment.py       # Metadata, CSVs and checkpoint management
-tests/
-    test_framework.py   # Framework tests
-config.py               # Defaults
-train.py                # Shared training loop
-evaluate.py             # Standalone evaluation
-play.py                 # Visual playback
-plot.py                 # Training curves
-plot_evaluation.py      # Evaluation curves
-requirements.txt
-```
+Checkpoint filenames retain the `dqn_` prefix for all algorithms. The framework checks protocol consistency on resume and archives records beyond the restored step when necessary. Evaluation files are produced when evaluation is enabled.
 
 ## Reproducing experiments
 
-1. Commit the source and record the experimental configuration. Use separate run names for independent seeds and algorithm variants.
-2. Train with the same environment-step budget, reward function and validation protocol when comparing methods.
-3. Use fixed validation seeds for periodic evaluation and separate held-out seeds (e.g. starting at 20000) for final tests. Evaluate all agents and baselines under matching conditions.
-4. Repeat with multiple independent training seeds (e.g. 42, 43 and 44). Preserve raw results, checkpoints and the code revision.
-5. Generate learning curves and compare final checkpoints at the same budget. For non-default training gaps, explicitly pass the intended gap during standalone evaluation and playback.
+Use matching hyperparameters, training budgets and evaluation settings when comparing agents. Change only the experimental variable of interest. Repeat key comparisons across independent training seeds (e.g. `42`, `1000042`, `2000042`), using non-overlapping training and evaluation seed ranges. For these example seeds and budgets, use validation seeds starting at `10000000` and held-out test seeds starting at `20000000`.
+
+The biased-exploration experiment uses vanilla DQN with `RANDOM_FLAP_PROB` set to `0.10` or `0.50` and three matching training seeds. Existing runs are named `dqn_10_seed*` and `dqn_50_seed*`. Their original settings, including validation seeds, are recorded in `run_config.json`. Use these saved settings when reproducing historical experiments; use fresh held-out seeds to evaluate saved policies independently.
+
+## Project structure
+
+- `agents/`: DQN variants, CNNs, agent registry, replay buffers and multi-step/PER extensions.
+- `environments/`: Flappy Bird observation and reward wrappers.
+- `utils/`: evaluation, experiment metadata and checkpoint management.
+- `config.py`: shared hyperparameters and environment settings.
+- `train.py`, `evaluate.py`, `play.py`: training, evaluation and visualisation.
+- `plot_*.py`, `rename_run.py`: experiment plotting and management.
+
+## References
+
+The environment is provided by [Flappy Bird Gymnasium](https://pypi.org/project/flappy-bird-gymnasium/) (v0.4.0). Neural networks are implemented using PyTorch; the DQN-family learning algorithms are implemented in this repository.
+
+- [DQN — Mnih et al. (2015)](https://doi.org/10.1038/nature14236)
+- [Double DQN — van Hasselt et al. (2016)](https://arxiv.org/abs/1509.06461)
+- [Dueling DQN — Wang et al. (2016)](https://proceedings.mlr.press/v48/wangf16.html)
+- [Prioritised Experience Replay — Schaul et al. (2016)](https://arxiv.org/abs/1511.05952)
+- [Rainbow — Hessel et al. (2018)](https://arxiv.org/abs/1710.02298) (combined extensions and multi-step learning)
