@@ -1,0 +1,100 @@
+{
+  "legacy_history_unverified": false,
+  "protocol": {
+    "algorithm": "d3qn",
+    "environment": "FlappyBird-v0",
+    "eval_episodes": 20,
+    "eval_pipe_gap": 100,
+    "eval_seed": 10000,
+    "hyperparameters": {
+      "BATCH_SIZE": 32,
+      "BUFFER_SIZE": 100000,
+      "CHECKPOINT_EVERY": 10000,
+      "EPSILON_DECAY_STEPS": 500000,
+      "EPSILON_END": 0.05,
+      "EPSILON_START": 1.0,
+      "FRAME_SIZE": 84,
+      "FRAME_STACK": 4,
+      "GAMMA": 0.99,
+      "LEARNING_RATE": 0.0001,
+      "MAX_EPISODE_STEPS": 10000,
+      "PIPE_REWARD": 5.0,
+      "RANDOM_FLAP_PROB": 0.1,
+      "SURVIVAL_REWARD": 0.01,
+      "TARGET_UPDATE": 2000,
+      "TRAIN_EVERY": 4,
+      "WARMUP_STEPS": 5000
+    },
+    "preprocessing": "grayscale, resize, frame stack",
+    "render_mode": "rgb_array",
+    "reward_negative_events": "unchanged from environment",
+    "train_pipe_gap": 100,
+    "training_seed": 2000042,
+    "use_lidar": false
+  },
+  "run": "d3qn_seed2000042",
+  "schema_version": 1,
+  "sessions": [
+    {
+      "arguments": {
+        "agent": "d3qn",
+        "device": "cpu",
+        "eval_episodes": 20,
+        "eval_every": 25000,
+        "eval_seed": 10000,
+        "pipe_gap": 100,
+        "resume": false,
+        "run": "d3qn_seed2000042",
+        "seed": 2000042,
+        "steps": 1000000
+      },
+      "device": "cpu",
+      "eval_every": 25000,
+      "git": {
+        "commit": "701809d7ab9f7809a9da6666e85e4d0e6edd2c0b",
+        "dirty": true
+      },
+      "platform": "Windows-10-10.0.26300-SP0",
+      "resume": false,
+      "software": {
+        "flappy-bird-gymnasium": "0.4.0",
+        "gymnasium": "1.4.0",
+        "matplotlib": "3.11.2",
+        "numpy": "2.4.6",
+        "opencv-python": "5.1.0.95",
+        "pygame": "2.6.1",
+        "python": "3.11.9",
+        "torch": "2.15.0"
+      },
+      "source_sha256": {
+        "agents\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agents\\advanced_dqn.py": "a910dccb2fe76b7b0e8b99da83e0850c7d142311a6cbf1550e1a2de5e8a7af11",
+        "agents\\double_dqn.py": "5385b11e6d9af9cc42a52d1767d8ad59d3db5f86160ef0eee298afe76ddfe510",
+        "agents\\dqn.py": "9d1d8480565f329a44b4ddf7e43abfa0746772146e219e191b334c5ed38fe428",
+        "agents\\dueling_dqn.py": "82c2202b3b60529fe5b6ab3ee6dc36d195e08a6f087d4787c0790e0f6bf3c718",
+        "agents\\factory.py": "6481f5ef8c656eeb4cfd5da7d107d1e33cf23c8623dc45a078b3ed48a3d9b907",
+        "agents\\network.py": "7282fc212975156eadbe715455641acf9fde5a959a8cebfe66f47231505ffe8a",
+        "agents\\replay_buffer.py": "0669672b6f61a0d8f064ff62b46e275b96db757fd60336cde256d93e4608f61f",
+        "agents\\replay_extensions.py": "2d928d9b180718509c205ed796c8ced0d8a38eb189763dedbfd324b3ac9dcbff",
+        "config.py": "bb9b853e1276fee3fd377e790896cc24a985cb71ab8756f088934825ecfe2cdb",
+        "environments\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "environments\\flappy_bird.py": "de805ddbf5fe6cdc8784e625f2539105c6d340bc82418fa3e9c2ad3789e0e2ba",
+        "evaluate.py": "ca92b5b0e758661095c8e64e05e447cdf0c78cca779bfeff17f2d21f4526f431",
+        "play.py": "7d6833a11356b468c0eef207bb1814bd19b25934a2f110c46b25753a37cc582a",
+        "plot_biased_exploration.py": "0d3a6abe8cdb4bd7358eccd2e420e4e25f7cffe31c63489d78155e36268361f0",
+        "plot_evaluation.py": "d5a5901a8fb7ede516e75534950b6cc55180b5a31c12b5b604ee54829e0e61ae",
+        "plot_final_agents.py": "bd07adf289115d62bd96ec54061f1212acfe26201ac023c9f52ac6e37d28c0fd",
+        "plot_training.py": "ab0839e49078abe0a122513909317f6f8f00cf3e55b154871bde9367aaec5309",
+        "rename_run.py": "a30956669aa027709fa76543e4aa76775d35187a364b1cd053b22e51bbd6c805",
+        "requirements.txt": "55ed31978b777d50df0d47677b75aa361dca2f36ae2f62002a523173bd07cb9c",
+        "train.py": "b0ecc6d79a7dbce575bf7fe88ab420a65989b5d950aeab95462e7b20c02d26cd",
+        "utils\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utils\\evaluation.py": "776753c63a555a6e32912716671e6d9fd127ab151e6f51eae6922a2ebafd1acd",
+        "utils\\experiment.py": "4ea4e056b62ce0bb1a6bd7913e05ed00773f98bc36e5a2e3acb8ea1de9c9fcbd"
+      },
+      "start_step": 0,
+      "started_at_utc": "2026-12-13T03:35:13.754613+00:00",
+      "target_steps": 1000000
+    }
+  ]
+}
