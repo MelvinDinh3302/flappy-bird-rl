@@ -10,8 +10,9 @@ from config import PIPE_GAP
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--checkpoint', required=True)
-    parser.add_argument('--random', action='store_true')
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--checkpoint')
+    group.add_argument('--random', action='store_true')
     parser.add_argument('--episodes', type=int, default=5)
     parser.add_argument('--seed', type=int, default=10000)
     parser.add_argument('--pipe-gap', type=int, default=PIPE_GAP)

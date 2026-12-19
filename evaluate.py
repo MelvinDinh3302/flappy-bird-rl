@@ -11,11 +11,12 @@ from utils.experiment import write_rows
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--checkpoint', required=True)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--checkpoint')
+    group.add_argument('--random', action='store_true')
     parser.add_argument('--episodes', type=int, default=100)
     parser.add_argument('--seed', type=int, default=10000)
     parser.add_argument('--pipe-gap', type=int, default=PIPE_GAP)
-    parser.add_argument('--random', action='store_true')
     parser.add_argument('--agent', choices=sorted(AGENTS), help='Automatically detected by default')
     parser.add_argument('--output', type=Path, help='Optional CSV for individual evaluation episodes')
     args = parser.parse_args()
