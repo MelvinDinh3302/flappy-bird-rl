@@ -11,7 +11,7 @@ from utils.experiment import write_rows
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--checkpoint', default='checkpoints/dqn_seed42/dqn_latest.pth')
+    parser.add_argument('--checkpoint', required=True)
     parser.add_argument('--episodes', type=int, default=100)
     parser.add_argument('--seed', type=int, default=10000)
     parser.add_argument('--pipe-gap', type=int, default=PIPE_GAP)

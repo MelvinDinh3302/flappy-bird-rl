@@ -10,7 +10,7 @@ from config import PIPE_GAP
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--checkpoint', default='checkpoints/dqn_seed42/dqn_latest.pth')
+    parser.add_argument('--checkpoint', required=True)
     parser.add_argument('--random', action='store_true')
     parser.add_argument('--episodes', type=int, default=5)
     parser.add_argument('--seed', type=int, default=10000)

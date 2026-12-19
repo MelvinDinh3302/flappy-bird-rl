@@ -22,7 +22,7 @@ def main():
                         help='Total training-step target')
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--resume', action='store_true')
-    parser.add_argument('--run', default='dqn_seed42')
+    parser.add_argument('--run', required=True)
     parser.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     parser.add_argument('--agent', choices=sorted(AGENTS),
                         help='Default: dqn for new runs; checkpoint algorithm on resume')

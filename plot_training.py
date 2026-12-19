@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--run', default='dqn_seed42')
+parser.add_argument('--run', required=True)
 parser.add_argument('--name', default='', help='Agent display name')
 args = parser.parse_args()
 folder = Path('results') / args.run

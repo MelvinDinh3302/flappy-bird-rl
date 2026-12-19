@@ -18,7 +18,10 @@ def main():
     groups = {0.1: {}, 0.5: {}}
     reference = None
     steps = None
-    for folder in sorted(args.results_dir.glob('dqn_*_seed*')):
+    for folder in sorted([
+        *args.results_dir.glob('dqn_seed*'),
+        *args.results_dir.glob('dqn_random_seed*')
+    ]):
         config_path = folder / 'run_config.json'
         if not config_path.is_file():
             raise SystemExit(f'Missing configuration: {folder}')
