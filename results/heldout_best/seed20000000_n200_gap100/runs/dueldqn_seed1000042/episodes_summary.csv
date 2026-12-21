@@ -1,0 +1,2 @@
+step,episode,eval_episodes,mean_score,median_score,std_score,mean_return,std_return,epsilon
+875000,8897,200,28.02,18.5,27.761837115003754,149.2695999999971,149.10465638214637,0.050000000000000044

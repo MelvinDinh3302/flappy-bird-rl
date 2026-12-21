@@ -1,0 +1,26 @@
+{
+  "run": "dqn_20k_seed1000042",
+  "algorithm": "dqn",
+  "training_seed": 1000042,
+  "checkpoint_step": 825000,
+  "checkpoint_sha256": "2ee4c741ade458676bd43ec08a2f79dc3929ffaab8fcac5151b508baf0a05209",
+  "eval_episodes": 200,
+  "seed_start": 20000000,
+  "pipe_gap": 100,
+  "evaluator_sources": {
+    "agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "agents/advanced_dqn.py": "a9f38346e1ef58ab000aae9771cddf092e789a34851f995b5530fe47e8ef7af8",
+    "agents/double_dqn.py": "481f58f9a9592d1ce0595d281ad16377aad0074dcbc3ae12bb3428dc73817c14",
+    "agents/dqn.py": "efd1bf2465cc307235fce4f9e114d5e539f642637dc6b543a5eed999c28f2ab5",
+    "agents/dueling_dqn.py": "ce0d99af6189b3d3845bd579ac1ddb697f2947dddc46d2c89361e031e6e6bb69",
+    "agents/factory.py": "aebf46a4bb1f45eb0b5dfd6c5ea7b13d8b29513cffd1e69bc854ab62e8391200",
+    "agents/network.py": "7282fc212975156eadbe715455641acf9fde5a959a8cebfe66f47231505ffe8a",
+    "agents/replay_buffer.py": "0669672b6f61a0d8f064ff62b46e275b96db757fd60336cde256d93e4608f61f",
+    "agents/replay_extensions.py": "00cf4271014ad992eaed36dd003185465aa2b8835a5b39251537f8b9180048a8",
+    "config.py": "4761c86a9e5368cb3d755d0f14a25398c308d346bce4d286486e9680778bcdcb",
+    "environments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environments/flappy_bird.py": "de805ddbf5fe6cdc8784e625f2539105c6d340bc82418fa3e9c2ad3789e0e2ba",
+    "evaluate.py": "8c0dc45dbfbe49b430a47a3c5a1f523cbfac362101eee5e59e3ce898ffca0951",
+    "utils/evaluation.py": "776753c63a555a6e32912716671e6d9fd127ab151e6f51eae6922a2ebafd1acd"
+  }
+}
